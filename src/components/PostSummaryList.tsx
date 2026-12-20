@@ -32,9 +32,9 @@ const PostSummaryView = ({ postSummary }: PostSummaryViewProps) => {
   return (
     <article>
       <div>{postSummary.publishedAt}</div>
-      <h3 className={styles["title"]}>
+      <h2 className={styles["title"]}>
         <Link href={`/posts/${postSummary.slug}`}>{postSummary.title}</Link>
-      </h3>
+      </h2>
       <ul className={styles["tags"]}>
         {postSummary.tags.map((tag) => (
           <li key={tag}>
