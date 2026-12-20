@@ -13,7 +13,17 @@
   "ignorePatterns": [".astro/**", ".next/**", "out/**"],
   "overrides": [
     {
-      "files": ["**/*.ts", "**/*.tsx", "**/*.cts", "**/*.mts"],
+      "files": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.cts",
+        "**/*.mts",
+        "**/*.js",
+        "**/*.jsx",
+        "**/*.cjs",
+        "**/*.mjs",
+        "**/*.astro"
+      ],
       "rules": {
         "constructor-super": "off",
         "for-direction": "error",
