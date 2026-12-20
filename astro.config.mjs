@@ -41,6 +41,9 @@ export default defineConfig({
   },
   integrations: [preact()],
   markdown: {
+    // Astro's own Shiki would highlight code blocks before the rehype plugins
+    // run, and rehype-pretty-code would then leave them untouched.
+    syntaxHighlight: false,
     processor: unified({
       remarkPlugins: [remarkGfm],
       rehypePlugins: [
