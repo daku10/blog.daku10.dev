@@ -5,6 +5,6 @@ type Props = {
   children: ComponentChildren;
 } & JSX.IntrinsicElements["a"];
 
-export function Link({ ...rest }: Props) {
-  return <a {...rest} />;
+export function Link({ children, ...rest }: Props) {
+  return <a {...rest}>{children}</a>;
 }
