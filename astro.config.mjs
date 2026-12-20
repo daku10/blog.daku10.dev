@@ -9,6 +9,8 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
+import { rehypeTableScroll } from "./src/lib/rehype-table-scroll";
+
 export default defineConfig({
   site: "https://blog.daku10.dev",
   outDir: "./out",
@@ -56,6 +58,7 @@ export default defineConfig({
             theme: "dark-plus",
           },
         ],
+        rehypeTableScroll,
       ],
     }),
   },

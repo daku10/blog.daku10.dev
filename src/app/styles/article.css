@@ -244,6 +244,22 @@
     text-align: start;
   }
 
+  /*
+   * rehypeTableScroll wraps each table in `.table-scroll`, so that a wide
+   * table scrolls by itself. The wrapper takes the table's margins (2em of the
+   * table's font size), so that rules such as `h2 + *` apply to it.
+   */
+  .prose :where(.table-scroll) {
+    overflow-x: auto;
+    margin-top: 1.71429em;
+    margin-bottom: 1.71429em;
+  }
+
+  .prose :where(.table-scroll > table) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
   .prose :where(li) {
     margin-top: 0.285714em;
     margin-bottom: 0.285714em;
@@ -433,6 +449,11 @@
     .prose :where(hr) {
       margin-top: 3em;
       margin-bottom: 3em;
+    }
+
+    .prose :where(.table-scroll) {
+      margin-top: 1.75em;
+      margin-bottom: 1.75em;
     }
 
     .prose :where(hr + *, h2 + *, h3 + *, h4 + *) {
