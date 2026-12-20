@@ -1,5 +1,10 @@
 minimumReleaseAge: 10080 # 7 days
 savePrefix: ""
+minimumReleaseAgeExclude:
+  # Upgrade to the latest Astro and TypeScript 7.1 before the 7-day window
+  - astro@7.5.2
+  - typescript@7.1.2
+  - "@typescript/typescript-*@7.1.2"
 allowBuilds:
   esbuild: true
   sharp: true

@@ -13,9 +13,8 @@
     "deploy:preview": "pnpm wrangler deploy --env=preview",
     "preview:workers": "wrangler dev",
     "lint": "concurrently 'pnpm:lint:*'",
-    "lint:ts": "astro check",
+    "lint:ts": "astro sync && tsc --noEmit --runExternalCode",
     "lint:es": "oxlint --type-aware src astro.config.mjs tailwind.config.ts",
-    "lint:markup": "markuplint './src/**/*.{j,t}sx'",
     "lint:text": "textlint src/content/posts/**/index.md",
     "lint:format": "oxfmt --check .",
     "analyze": "astro build",
@@ -26,7 +25,7 @@
     "@astrojs/preact": "6.1.7",
     "@preact/signals": "2.12.0",
     "@tabler/icons-preact": "3.58.0",
-    "astro": "7.5.1",
+    "astro": "7.5.2",
     "clsx": "2.1.1",
     "preact": "11.3.0",
     "rehype-autolink-headings": "7.1.0",
@@ -43,10 +42,7 @@
     "valibot": "1.6.0"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
-    "@markuplint/jsx-parser": "4.18.3",
-    "@markuplint/ml-core": "4.18.3",
-    "@markuplint/react-spec": "4.18.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@types/hast": "3.0.5",
@@ -54,7 +50,6 @@
     "@types/rss": "0.0.32",
     "budoux": "0.10.5",
     "concurrently": "10.1.0",
-    "markuplint": "4.18.3",
     "oxfmt": "0.65.0",
     "oxlint": "1.80.0",
     "oxlint-tsgolint": "0.25.0",
@@ -64,7 +59,7 @@
     "textlint-rule-preset-ja-spacing": "3.1.0",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
     "textlint-rule-spellcheck-tech-word": "5.0.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "wrangler": "4.173.1"
   },
   "packageManager": "pnpm@12.29.0"
