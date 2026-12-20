@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import { PUBLIC_APP_ENV, PUBLIC_GA_ID } from "astro:env/client";
+
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { pageTitle, siteConfig } from "@/lib/site";
@@ -87,29 +88,25 @@ const speculationRules = JSON.stringify({
       })();
     </script>
     <script is:inline type="speculationrules" set:html={speculationRules} />
-    {
-      analyticsEnabled && (
-        <>
-          <script
-            is:inline
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-          />
-          <script
-            is:inline
-            set:html={`window.dataLayer = window.dataLayer || [];
+    {analyticsEnabled && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+        />
+        <script
+          is:inline
+          set:html={`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag("js", new Date());
 gtag("config", "${gaId}");`}
-          />
-        </>
-      )
-    }
+        />
+      </>
+    )}
   </head>
   <body class="bg-background text-text transition-colors">
-    <div
-      class="grid-cols1 mx-auto grid min-h-svh max-w-7xl grid-rows-[auto_1fr_auto] px-6"
-    >
+    <div class="mx-auto grid min-h-svh max-w-7xl grid-cols-1 grid-rows-[auto_1fr_auto] px-6">
       <Header pathname={pathname} />
       <main>
         <slot />

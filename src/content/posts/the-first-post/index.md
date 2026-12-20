@@ -38,9 +38,9 @@ Markdown内の画像を指す記法は、`![alt](./image.webp)`と書いてい�
 ただ、私は`trailingSlash`を有効にするのを避けたかったので、MarkdownからReactコンポーネントに変換する際、この画像のパスを変更するようにしました。MarkdownからReactコンポーネントへの変換は、[unified](https://unifiedjs.com/)を利用し、Markdown → mdast → hast → ReactElementに変換しています。そのため、hastの操作として画像のパスを変更するようなプログラムを書きました。
 
 ```ts title="src/lib/processor.ts"
+import type { Root } from "hast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
-import type { Root } from "hast";
 
 const myRehypeRewriteImgPath: Plugin<[], Root> = () => {
   return (tree, file) => {
@@ -84,7 +84,7 @@ export default async function Page({ params }: Props) {
 }
 ```
 
-上記のようにunifiedのprocess時に任意のデータが渡せそうだったので、実現できました。現在はこれに加えて`width`や`height`の指定や、`loading="lazy"` の追加なども行っています。
+上記のようにunifiedのprocess時に任意のデータが渡せそうだったので、実現できました。現在はこれに加えて`width`や`height`の指定や、`loading="lazy"`の追加なども行っています。
 
 この方法は、`index.md`が直接外に露出することとなるのですが、そもそもGitHubで公開しているので、今回は良しとしました。今後、画像をCDNで扱いたい、ファイルのキャッシュをコントロールしたいなどの理由が出てきた際には、この部分を変更しようと考えています。
 
