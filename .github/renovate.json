@@ -13,10 +13,6 @@
     {
       "groupName": "oxc",
       "matchPackageNames": ["oxfmt", "oxlint", "oxlint-tsgolint"]
-    },
-    {
-      "groupName": "markuplint",
-      "matchPackageNames": ["markuplint", "@markuplint/**"]
     }
   ],
   "prHourlyLimit": 0,
