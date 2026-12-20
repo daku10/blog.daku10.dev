@@ -72,6 +72,10 @@ body {
   font-family: var(--font-brand);
 }
 
+.prose :where(a, :not(pre) > code) {
+  overflow-wrap: anywhere;
+}
+
 .prose details {
   border: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
   border-radius: 0.75rem;
