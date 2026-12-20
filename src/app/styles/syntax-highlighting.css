@@ -1,5 +1,5 @@
 /* for rehype-pretty-code
- * color is fit for `dark-one` theme
+ * color is fit for `dark-plus` theme
  */
 @layer article {
   figure[data-rehype-pretty-code-figure] {
@@ -17,17 +17,26 @@
   }
 
   figure[data-rehype-pretty-code-figure] > pre {
-    border-radius: 0 0 0.5rem 0.5rem;
+    border-radius: 0.5rem;
     padding-inline: 0;
+  }
+
+  /* A block with a title sits right under it. */
+  figure[data-rehype-pretty-code-figure]
+    > figcaption[data-rehype-pretty-code-title]
+    + pre {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   figure[data-rehype-pretty-code-figure] span[data-line] {
     padding-left: 1rem;
   }
 
+  /* An inset shadow, not a border, so that the line keeps its indent. */
   figure[data-rehype-pretty-code-figure]
     span[data-line][data-highlighted-line] {
-    border-left: 4px solid oklch(55.4% 0.046 257.417);
     background-color: #3d3d3d;
+    box-shadow: inset 4px 0 0 oklch(55.4% 0.046 257.417);
   }
 }
