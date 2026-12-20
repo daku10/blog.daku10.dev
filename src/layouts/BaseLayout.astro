@@ -22,7 +22,10 @@ const {
   ogImage = "/og/default.png",
   ogType = "website",
 } = Astro.props;
-const pathname = Astro.url.pathname;
+// With `build.format: "file"`, a static build gives paths such as
+// `/about.html` and `/index.html`, but pages are served without `.html`
+// (`/about.html` redirects to `/about`).
+const pathname = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "") || "/";
 const canonicalUrl = new URL(pathname, siteConfig.url).toString();
 const ogImageUrl = new URL(ogImage, siteConfig.url).toString();
 const gaId = PUBLIC_GA_ID;
