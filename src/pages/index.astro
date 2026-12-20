@@ -3,10 +3,12 @@ import { PostSummaryList } from "@/components/PostSummaryList";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { retrievePostSummaries } from "@/lib/api";
 
+import styles from "./index.module.css";
+
 const postSummaries = await retrievePostSummaries();
 ---
 
 <BaseLayout>
-  <h2 class="text-xl text-primary">最新記事</h2>
-  <PostSummaryList postSummaries={postSummaries} className="mt-8" />
+  <h2 class={styles["heading"]}>最新記事</h2>
+  <PostSummaryList postSummaries={postSummaries} className={styles["list"]} />
 </BaseLayout>

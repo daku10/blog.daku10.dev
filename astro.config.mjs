@@ -2,7 +2,6 @@ import path from "node:path";
 
 import { unified } from "@astrojs/markdown-remark";
 import preact from "@astrojs/preact";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders, envField } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
@@ -78,7 +77,6 @@ export default defineConfig({
     },
   ],
   vite: {
-    plugins: [tailwindcss()],
     resolve: {
       alias: {
         "@": path.resolve("./src"),

@@ -1,8 +1,11 @@
+import { clsx } from "clsx";
+
 import type { PostSummary } from "@/lib/api";
-import { cn } from "@/lib/util";
 
 import { Link } from "./Link";
 import { TagLink } from "./TagLink";
+
+import styles from "./PostSummaryList.module.css";
 
 type Props = {
   postSummaries: PostSummary[];
@@ -11,7 +14,7 @@ type Props = {
 
 export const PostSummaryList = ({ postSummaries, className }: Props) => {
   return (
-    <ul className={cn("grid gap-4", className)}>
+    <ul className={clsx(styles["list"], className)}>
       {postSummaries.map((postSummary) => (
         <li key={postSummary.slug}>
           <PostSummaryView postSummary={postSummary} />
@@ -29,10 +32,10 @@ const PostSummaryView = ({ postSummary }: PostSummaryViewProps) => {
   return (
     <article>
       <div>{postSummary.publishedAt}</div>
-      <h3 className="mt-2 inline-block h-7 border-primary text-xl hover:border-b">
+      <h3 className={styles["title"]}>
         <Link href={`/posts/${postSummary.slug}`}>{postSummary.title}</Link>
       </h3>
-      <ul className="mt-2 flex gap-4">
+      <ul className={styles["tags"]}>
         {postSummary.tags.map((tag) => (
           <li key={tag}>
             <TagLink tag={tag} />

@@ -1,0 +1,9 @@
+.heading {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--primary);
+}
+
+.list {
+  margin-top: 2rem;
+}

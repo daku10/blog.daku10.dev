@@ -1,7 +1,6 @@
 import { useSignal, useSignalEffect } from "@preact/signals";
 
 import { Icon } from "@/components/Icon";
-import { cn } from "@/lib/util";
 
 import styles from "./ThemeToggleButton.module.css";
 
@@ -29,15 +28,12 @@ const ThemeIconButton = () => {
   return (
     <button
       aria-haspopup="menu"
-      className={cn(
-        "cursor-pointer p-2 text-secondary hover:text-primary aria-expanded:text-primary",
-        styles["theme-menu-button"],
-      )}
+      className={styles["theme-menu-button"]}
       popoverTarget={menuId}
       type="button"
     >
-      <Icon className="block h-6 w-6 dark:hidden" type="sun" />
-      <Icon className="hidden h-6 w-6 dark:block" type="moon" />
+      <Icon className={styles["light-icon"]} type="sun" />
+      <Icon className={styles["dark-icon"]} type="moon" />
       <span className="sr-only">Toggle Theme</span>
     </button>
   );
@@ -57,10 +53,7 @@ const RadioItem = ({ current, onChange, value }: RadioItemProps) => {
   return (
     <button
       aria-checked={current === value}
-      className={cn(
-        "w-28 cursor-pointer py-1.5 text-secondary transition-colors select-none",
-        { "text-primary": current === value },
-      )}
+      className={styles["item"]}
       onClick={() => {
         onChange(value);
       }}
@@ -69,14 +62,18 @@ const RadioItem = ({ current, onChange, value }: RadioItemProps) => {
       popoverTarget={menuId}
       popoverTargetAction="hide"
     >
-      <span className="flex w-full items-center">
-        {type === "sun" && <Icon className="h-6 w-6" type="sun" />}
-        {type === "moon" && <Icon className="h-6 w-6" type="moon" />}
-        {type === "system" && <Icon className="h-6 w-6" type="sun-moon" />}
-        <span className="ml-2">{label}</span>
+      <span className={styles["item-content"]}>
+        {type === "sun" && <Icon className={styles["item-icon"]} type="sun" />}
+        {type === "moon" && (
+          <Icon className={styles["item-icon"]} type="moon" />
+        )}
+        {type === "system" && (
+          <Icon className={styles["item-icon"]} type="sun-moon" />
+        )}
+        <span className={styles["item-label"]}>{label}</span>
         {current === value && (
-          <span className="ml-auto">
-            <Icon className="h-4 w-4" type="check" />
+          <span className={styles["item-check"]}>
+            <Icon className={styles["item-check-icon"]} type="check" />
           </span>
         )}
       </span>
@@ -118,14 +115,11 @@ export const ThemeToggleButton = () => {
       <ThemeIconButton />
       <div
         id={menuId}
-        className={cn(
-          "rounded-md border bg-background p-3 shadow-md ring-1 ring-black/5",
-          styles["theme-menu"],
-        )}
+        className={styles["theme-menu"]}
         popover="auto"
         role="menu"
       >
-        <div className="flex flex-col">
+        <div className={styles["items"]}>
           <RadioItem current={theme.value} onChange={setTheme} value="light" />
           <RadioItem current={theme.value} onChange={setTheme} value="dark" />
           <RadioItem current={theme.value} onChange={setTheme} value="system" />
