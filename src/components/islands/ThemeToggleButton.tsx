@@ -56,6 +56,7 @@ const RadioItem = ({ current, onChange, value }: RadioItemProps) => {
 
   return (
     <button
+      aria-checked={current === value}
       className={cn(
         "w-28 cursor-pointer py-1.5 text-secondary transition-colors select-none",
         { "text-primary": current === value },
