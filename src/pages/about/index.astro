@@ -7,6 +7,7 @@ import styles from "./index.module.css";
 ---
 
 <BaseLayout title="About" description="daku10 と本サイトについての紹介です。">
+  <h1 class="sr-only">About</h1>
   <div class={styles["layout"]}>
     <div class={styles["profile"]}>
       <img
@@ -24,6 +25,7 @@ import styles from "./index.module.css";
           rel="noopener noreferrer"
         >
           <Icon type="zenn" className={styles["account-icon"]} />
+          <span class="sr-only">Zenn</span>
         </Link>
         <Link
           href="https://github.com/daku10"
@@ -31,9 +33,11 @@ import styles from "./index.module.css";
           rel="noopener noreferrer"
         >
           <Icon type="github" className={styles["account-icon"]} />
+          <span class="sr-only">GitHub</span>
         </Link>
         <Link href="https://twitter.com/daku10_dev">
           <Icon type="x" className={styles["account-icon"]} />
+          <span class="sr-only">X</span>
         </Link>
       </div>
       <div>

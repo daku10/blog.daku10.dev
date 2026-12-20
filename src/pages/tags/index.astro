@@ -9,7 +9,7 @@ const tags = await retrieveTagWithPostCounts();
 ---
 
 <BaseLayout title="タグ一覧" description="タグ一覧です。">
-  <h2 class={styles["heading"]}>タグ一覧</h2>
+  <h1 class={styles["heading"]}>タグ一覧</h1>
   <ul class={styles["list"]}>
     {tags.map((tag) => (
       <li>

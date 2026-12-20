@@ -33,10 +33,14 @@
     padding-left: 1rem;
   }
 
-  /* An inset shadow, not a border, so that the line keeps its indent. */
+  /*
+   * An inset shadow, not a border, so that the line keeps its indent.
+   * The background stays close to the block's (#1e1e1e), so that the theme's
+   * text colors, comments included, keep a contrast ratio of 4.5:1 or more.
+   */
   figure[data-rehype-pretty-code-figure]
     span[data-line][data-highlighted-line] {
-    background-color: #3d3d3d;
+    background-color: #262626;
     box-shadow: inset 4px 0 0 oklch(55.4% 0.046 257.417);
   }
 }

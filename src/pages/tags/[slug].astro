@@ -30,6 +30,6 @@ const validTag = retrieveTag(tag.slug);
     validTag ? `${validTag.label}の記事一覧です。` : "タグ一覧です。"
   }
 >
-  <h2 class={styles["heading"]}>{`${tag.label}の記事一覧`}</h2>
+  <h1 class={styles["heading"]}>{`${tag.label}の記事一覧`}</h1>
   <PostSummaryList postSummaries={postSummaries} className={styles["list"]} />
 </BaseLayout>
