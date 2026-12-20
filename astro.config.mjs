@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import { unified } from "@astrojs/markdown-remark";
 import preact from "@astrojs/preact";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders, envField } from "astro/config";
@@ -39,23 +40,25 @@ export default defineConfig({
   },
   integrations: [preact()],
   markdown: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      [rehypeExternalLinks, { rel: ["noopener"], target: "_blank" }],
-      rehypeSlug,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: "append",
-        },
+    processor: unified({
+      remarkPlugins: [remarkGfm],
+      rehypePlugins: [
+        [rehypeExternalLinks, { rel: ["noopener"], target: "_blank" }],
+        rehypeSlug,
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: "append",
+          },
+        ],
+        [
+          rehypePrettyCode,
+          {
+            theme: "dark-plus",
+          },
+        ],
       ],
-      [
-        rehypePrettyCode,
-        {
-          theme: "dark-plus",
-        },
-      ],
-    ],
+    }),
   },
   fonts: [
     {

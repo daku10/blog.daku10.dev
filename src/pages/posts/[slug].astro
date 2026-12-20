@@ -35,32 +35,29 @@ const { Content } = await render(post);
   ogType="article"
 >
   <div class="md:mx-36">
-    <h1 class="text-lg font-bold text-heading md:text-3xl">{post.data.title}</h1>
+    <h1 class="text-lg font-bold text-heading md:text-3xl">
+      {post.data.title}
+    </h1>
     <p class="mt-4 text-text">{post.data.description}</p>
     <div class="mt-4 flex gap-4 text-text">
       <div class="flex items-center gap-2">
         <Icon type="pencil" className="h-4 w-4" />
         <time datetime={post.data.publishedAt}>{post.data.publishedAt}</time>
       </div>
-      {
-        post.data.updatedAt &&
-          post.data.publishedAt !== post.data.updatedAt && (
-          <div class="flex items-center gap-2">
-            <Icon type="refresh" className="h-4 w-4" />
-            <time datetime={post.data.updatedAt}>{post.data.updatedAt}</time>
-          </div>
-        )
-      }
+      {post.data.updatedAt && post.data.publishedAt !== post.data.updatedAt && (
+        <div class="flex items-center gap-2">
+          <Icon type="refresh" className="h-4 w-4" />
+          <time datetime={post.data.updatedAt}>{post.data.updatedAt}</time>
+        </div>
+      )}
     </div>
 
     <ul class="mt-4 flex gap-4">
-      {
-        post.data.tags.map((tag) => (
-          <li>
-            <TagLink tag={tag} />
-          </li>
-        ))
-      }
+      {post.data.tags.map((tag) => (
+        <li>
+          <TagLink tag={tag} />
+        </li>
+      ))}
     </ul>
 
     <article class="prose prose-sm mt-8 max-w-none prose-gray md:prose-base dark:prose-invert">

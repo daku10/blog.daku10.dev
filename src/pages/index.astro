@@ -1,6 +1,6 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { PostSummaryList } from "@/components/PostSummaryList";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { retrievePostSummaries } from "@/lib/api";
 
 const postSummaries = await retrievePostSummaries();
