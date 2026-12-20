@@ -6,6 +6,8 @@ import { TagLink } from "@/components/TagLink";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { retrievePostSummaries } from "@/lib/api";
 
+import styles from "./[slug].module.css";
+
 export async function getStaticPaths() {
   const posts = await retrievePostSummaries();
   return posts.map((post) => ({
@@ -34,25 +36,23 @@ const { Content } = await render(post);
   ogImage={`/og/posts/${post.id}.png`}
   ogType="article"
 >
-  <div class="md:mx-36">
-    <h1 class="text-lg font-bold text-heading md:text-3xl">
-      {post.data.title}
-    </h1>
-    <p class="mt-4 text-text">{post.data.description}</p>
-    <div class="mt-4 flex gap-4 text-text">
-      <div class="flex items-center gap-2">
-        <Icon type="pencil" className="h-4 w-4" />
+  <div class={styles["post"]}>
+    <h1 class={styles["title"]}>{post.data.title}</h1>
+    <p class={styles["description"]}>{post.data.description}</p>
+    <div class={styles["dates"]}>
+      <div class={styles["date"]}>
+        <Icon type="pencil" className={styles["date-icon"]} />
         <time datetime={post.data.publishedAt}>{post.data.publishedAt}</time>
       </div>
       {post.data.updatedAt && post.data.publishedAt !== post.data.updatedAt && (
-        <div class="flex items-center gap-2">
-          <Icon type="refresh" className="h-4 w-4" />
+        <div class={styles["date"]}>
+          <Icon type="refresh" className={styles["date-icon"]} />
           <time datetime={post.data.updatedAt}>{post.data.updatedAt}</time>
         </div>
       )}
     </div>
 
-    <ul class="mt-4 flex gap-4">
+    <ul class={styles["tags"]}>
       {post.data.tags.map((tag) => (
         <li>
           <TagLink tag={tag} />
@@ -60,7 +60,7 @@ const { Content } = await render(post);
       ))}
     </ul>
 
-    <article class="prose prose-sm mt-8 max-w-none prose-gray md:prose-base dark:prose-invert">
+    <article class:list={["prose", styles["body"]]}>
       <Content />
     </article>
   </div>

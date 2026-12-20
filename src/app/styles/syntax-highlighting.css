@@ -1,22 +1,33 @@
 /* for rehype-pretty-code
  * color is fit for `dark-one` theme
  */
-figure[data-rehype-pretty-code-figure] {
-  @apply mx-auto max-w-[calc(100vw*0.9)];
-}
+@layer article {
+  figure[data-rehype-pretty-code-figure] {
+    max-width: 90vw;
+    margin-inline: auto;
+  }
 
-figcaption[data-rehype-pretty-code-title] {
-  @apply rounded-t-lg bg-stone-800 py-2 pl-4 text-slate-300;
-}
+  figcaption[data-rehype-pretty-code-title] {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    background-color: oklch(26.8% 0.007 34.298);
+    padding-block: 0.5rem;
+    padding-left: 1rem;
+    color: oklch(86.9% 0.022 252.894);
+  }
 
-figure[data-rehype-pretty-code-figure] > pre {
-  @apply rounded-t-none rounded-b-lg px-0;
-}
+  figure[data-rehype-pretty-code-figure] > pre {
+    border-radius: 0 0 0.5rem 0.5rem;
+    padding-inline: 0;
+  }
 
-figure[data-rehype-pretty-code-figure] span[data-line] {
-  @apply pl-4;
-}
+  figure[data-rehype-pretty-code-figure] span[data-line] {
+    padding-left: 1rem;
+  }
 
-figure[data-rehype-pretty-code-figure] span[data-line][data-highlighted-line] {
-  @apply border-l-4 border-slate-500 bg-[#3d3d3d];
+  figure[data-rehype-pretty-code-figure]
+    span[data-line][data-highlighted-line] {
+    border-left: 4px solid oklch(55.4% 0.046 257.417);
+    background-color: #3d3d3d;
+  }
 }

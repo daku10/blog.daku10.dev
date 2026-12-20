@@ -4,6 +4,10 @@
     {
       "package": "@astrojs/ts-content-mapper",
       "extensions": [".astro"]
+    },
+    {
+      "package": "@css-modules-kit/content-mapper",
+      "extensions": [".css"]
     }
   ]
 }

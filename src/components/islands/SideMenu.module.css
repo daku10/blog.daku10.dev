@@ -1,0 +1,98 @@
+.toggle {
+  padding: 0.5rem;
+  color: var(--secondary);
+}
+
+.toggle[aria-expanded="true"] {
+  color: var(--primary);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--primary);
+  }
+}
+
+.toggle-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: color-mix(
+    in oklab,
+    var(--invert-background) 30%,
+    transparent
+  );
+}
+
+.panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: 100vw;
+  height: calc(100vh - 88px);
+  background-color: var(--background);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.links {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.link {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--secondary);
+}
+
+.link[aria-current] {
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-underline-offset: 8px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--primary);
+    text-decoration-line: underline;
+    text-underline-offset: 8px;
+  }
+}
+
+.divider {
+  border-color: var(--border);
+}
+
+.services {
+  display: flex;
+  padding: 0.5rem 1.5rem;
+}
+
+.service {
+  color: var(--secondary);
+}
+
+@media (hover: hover) {
+  .service:hover {
+    color: var(--primary);
+  }
+}
+
+.service-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+}

@@ -1,15 +1,17 @@
 ---
 import { Link } from "./Link";
+
+import styles from "./Footer.module.css";
 ---
 
-<footer class="mt-8">
-  <div class="flex max-w-7xl flex-col gap-2 py-6 text-sm text-text">
+<footer class={styles["footer"]}>
+  <div class={styles["notes"]}>
     <span>All rights reserved © daku10 2024</span>
     <span>
       本サイトはGoogle Analyticsを使用しています。詳細は
       <Link
         href="https://policies.google.com/technologies/partner-sites?hl=ja"
-        className="text-link underline"
+        className={styles["link"]}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -19,7 +21,7 @@ import { Link } from "./Link";
     </span>
     <span>
       本サイトに関するライセンスは
-      <Link href="/about" className="text-link underline">
+      <Link href="/about" className={styles["link"]}>
         サイトのライセンスポリシー
       </Link>
       をご覧ください。

@@ -1,0 +1,80 @@
+.layout {
+  display: grid;
+  gap: 4rem;
+}
+
+.profile {
+  display: grid;
+  grid-template-rows: max-content;
+  place-content: center;
+  place-items: center;
+  gap: 1.5rem;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.name {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.accounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.account-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.bio {
+  color: var(--text);
+}
+
+.section + .section {
+  margin-top: 2rem;
+}
+
+.heading {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--primary);
+}
+
+.section-body {
+  margin-top: 1.5rem;
+  color: var(--text);
+}
+
+.licenses {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--text);
+}
+
+.license-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.license-body {
+  margin-top: 0.5rem;
+}
+
+.link {
+  color: var(--link);
+  text-decoration-line: underline;
+}
+
+@media (width >= 48rem) {
+  .layout {
+    grid-template-columns: max-content 1fr;
+  }
+}

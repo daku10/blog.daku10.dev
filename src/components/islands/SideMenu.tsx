@@ -2,7 +2,9 @@ import { useSignal, useSignalEffect } from "@preact/signals";
 import { useSignalRef } from "@preact/signals/utils";
 
 import { Icon } from "@/components/Icon";
-import { cn } from "@/lib/util";
+import { ariaCurrent } from "@/lib/util";
+
+import styles from "./SideMenu.module.css";
 
 type Props = {
   pathname: string;
@@ -98,13 +100,16 @@ export const SideMenu = ({ pathname }: Props) => {
         aria-controls={titleId}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="p-2 text-secondary hover:text-primary aria-expanded:text-primary"
+        className={styles["toggle"]}
         onClick={() => {
           open.value = !open.value;
         }}
         type="button"
       >
-        <Icon className="h-6 w-6" type={open.value ? "cancel" : "menu"} />
+        <Icon
+          className={styles["toggle-icon"]}
+          type={open.value ? "cancel" : "menu"}
+        />
         <span className="sr-only">Menu</span>
       </button>
 
@@ -112,7 +117,7 @@ export const SideMenu = ({ pathname }: Props) => {
         <>
           <button
             aria-hidden="true"
-            className="fixed inset-0 z-40 bg-invert-background/30"
+            className={styles["backdrop"]}
             onClick={() => {
               open.value = false;
             }}
@@ -123,25 +128,20 @@ export const SideMenu = ({ pathname }: Props) => {
             ref={panelRef}
             aria-labelledby={titleId}
             aria-modal="true"
-            className="fixed bottom-0 left-0 z-50 h-[calc(100vh-88px)] w-screen bg-background"
+            className={styles["panel"]}
             role="dialog"
             tabIndex={-1}
           >
             <h2 id={titleId} className="sr-only">
               Navigation menu
             </h2>
-            <div className="flex h-full flex-col justify-between">
+            <div className={styles["content"]}>
               <nav>
-                <ul className="grid gap-6 px-6 py-6">
+                <ul className={styles["links"]}>
                   <li>
                     <a
-                      className={cn(
-                        "text-lg text-secondary hover:text-primary hover:underline hover:underline-offset-8",
-                        {
-                          "text-primary underline underline-offset-8":
-                            pathname.startsWith("/tags"),
-                        },
-                      )}
+                      aria-current={ariaCurrent(pathname, "/tags")}
+                      className={styles["link"]}
                       href="/tags"
                       onClick={closeMenu}
                     >
@@ -150,13 +150,8 @@ export const SideMenu = ({ pathname }: Props) => {
                   </li>
                   <li>
                     <a
-                      className={cn(
-                        "text-lg text-secondary hover:text-primary hover:underline hover:underline-offset-8",
-                        {
-                          "text-primary underline underline-offset-8":
-                            pathname.startsWith("/about"),
-                        },
-                      )}
+                      aria-current={ariaCurrent(pathname, "/about")}
+                      className={styles["link"]}
                       href="/about"
                       onClick={closeMenu}
                     >
@@ -166,11 +161,11 @@ export const SideMenu = ({ pathname }: Props) => {
                 </ul>
               </nav>
               <div>
-                <hr className="border-t" />
-                <div className="flex px-6 py-2">
+                <hr className={styles["divider"]} />
+                <div className={styles["services"]}>
                   <a href="/feed.xml" rel="noopener" target="_blank">
-                    <span className="text-secondary hover:text-primary">
-                      <Icon className="h-10 w-10 p-2" type="rss" />
+                    <span className={styles["service"]}>
+                      <Icon className={styles["service-icon"]} type="rss" />
                     </span>
                     <span className="sr-only">RSS</span>
                   </a>
@@ -179,8 +174,8 @@ export const SideMenu = ({ pathname }: Props) => {
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <span className="text-secondary hover:text-primary">
-                      <Icon className="h-10 w-10 p-2" type="github" />
+                    <span className={styles["service"]}>
+                      <Icon className={styles["service-icon"]} type="github" />
                     </span>
                     <span className="sr-only">GitHub</span>
                   </a>

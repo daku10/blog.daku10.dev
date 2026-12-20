@@ -2,13 +2,14 @@ import path from "node:path";
 
 import { unified } from "@astrojs/markdown-remark";
 import preact from "@astrojs/preact";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders, envField } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+
+import { rehypeTableScroll } from "./src/lib/rehype-table-scroll";
 
 export default defineConfig({
   site: "https://blog.daku10.dev",
@@ -57,6 +58,7 @@ export default defineConfig({
             theme: "dark-plus",
           },
         ],
+        rehypeTableScroll,
       ],
     }),
   },
@@ -78,7 +80,6 @@ export default defineConfig({
     },
   ],
   vite: {
-    plugins: [tailwindcss()],
     resolve: {
       alias: {
         "@": path.resolve("./src"),
