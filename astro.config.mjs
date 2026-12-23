@@ -6,6 +6,7 @@ import { defineConfig, fontProviders, envField } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypePrettyCode from "rehype-pretty-code";
+import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
@@ -61,6 +62,11 @@ export default defineConfig({
             theme: "dark-plus",
           },
         ],
+        // Astro parses HTML written in a post only after these plugins. Parse
+        // it here, so that rehypeTableScroll also wraps a <table> written in
+        // HTML. Not earlier: rehype-raw drops the code fence options (`title`,
+        // `{6-11}`) that rehype-pretty-code reads.
+        rehypeRaw,
         rehypeTableScroll,
       ],
     }),

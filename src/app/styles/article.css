@@ -240,8 +240,15 @@
     vertical-align: top;
   }
 
+  /*
+   * Japanese text in a cell would break between any two characters, so on a
+   * narrow screen a column could shrink to one character per line. Keep
+   * words whole instead: a table wider than the article scrolls in its
+   * `.table-scroll` wrapper.
+   */
   .prose :where(th, td) {
     text-align: start;
+    word-break: keep-all;
   }
 
   /*
