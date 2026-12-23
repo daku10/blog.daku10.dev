@@ -1,5 +1,7 @@
 ---
-import { cn } from "@/lib/util";
+import { ariaCurrent } from "@/lib/util";
+
+import styles from "./Navigation.module.css";
 
 type Props = {
   pathname: string;
@@ -9,17 +11,12 @@ const { pathname } = Astro.props;
 ---
 
 <nav>
-  <ul class="flex">
+  <ul class={styles["list"]}>
     <li>
       <a
         href="/tags"
-        class={cn(
-          "px-4 text-lg text-secondary hover:text-primary hover:underline hover:underline-offset-8",
-          {
-            "text-primary underline underline-offset-8":
-              pathname.startsWith("/tags"),
-          },
-        )}
+        class={styles["link"]}
+        aria-current={ariaCurrent(pathname, "/tags")}
       >
         Tags
       </a>
@@ -27,13 +24,8 @@ const { pathname } = Astro.props;
     <li>
       <a
         href="/about"
-        class={cn(
-          "px-4 text-lg text-secondary hover:text-primary hover:underline hover:underline-offset-8",
-          {
-            "text-primary underline underline-offset-8":
-              pathname.startsWith("/about"),
-          },
-        )}
+        class={styles["link"]}
+        aria-current={ariaCurrent(pathname, "/about")}
       >
         About
       </a>

@@ -7,6 +7,7 @@ import Header from "@/components/Header.astro";
 import { pageTitle, siteConfig } from "@/lib/site";
 
 import "@/app/styles/globals.css";
+import styles from "./BaseLayout.module.css";
 
 type Props = {
   title?: string;
@@ -21,7 +22,10 @@ const {
   ogImage = "/og/default.png",
   ogType = "website",
 } = Astro.props;
-const pathname = Astro.url.pathname;
+// With `build.format: "file"`, a static build gives paths such as
+// `/about.html` and `/index.html`, but pages are served without `.html`
+// (`/about.html` redirects to `/about`).
+const pathname = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "") || "/";
 const canonicalUrl = new URL(pathname, siteConfig.url).toString();
 const ogImageUrl = new URL(ogImage, siteConfig.url).toString();
 const gaId = PUBLIC_GA_ID;
@@ -105,8 +109,8 @@ gtag("config", "${gaId}");`}
       </>
     )}
   </head>
-  <body class="bg-background text-text transition-colors">
-    <div class="mx-auto grid min-h-svh max-w-7xl grid-cols-1 grid-rows-[auto_1fr_auto] px-6">
+  <body>
+    <div class={styles["container"]}>
       <Header pathname={pathname} />
       <main>
         <slot />

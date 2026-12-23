@@ -1,0 +1,24 @@
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.title {
+  display: inline-block;
+  height: 1.75rem;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+@media (hover: hover) {
+  .title:hover {
+    border-bottom: 1px solid var(--primary);
+  }
+}
+
+.tags {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}

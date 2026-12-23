@@ -1,0 +1,19 @@
+.footer {
+  margin-top: 2rem;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 80rem;
+  padding-block: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text);
+}
+
+.link {
+  color: var(--link);
+  text-decoration-line: underline;
+}

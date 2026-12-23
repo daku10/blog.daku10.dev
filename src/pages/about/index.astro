@@ -2,40 +2,46 @@
 import { Icon } from "@/components/Icon";
 import { Link } from "@/components/Link";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+import styles from "./index.module.css";
 ---
 
 <BaseLayout title="About" description="daku10 と本サイトについての紹介です。">
-  <div class="grid gap-16 md:grid-cols-[max-content_1fr]">
-    <div class="grid grid-rows-[max-content] place-content-center place-items-center gap-6">
+  <h1 class="sr-only">About</h1>
+  <div class={styles["layout"]}>
+    <div class={styles["profile"]}>
       <img
         src="/assets/images/profile.webp"
-        class="rounded-full"
+        class={styles["avatar"]}
         width="240"
         height="240"
         alt="profile"
       />
-      <span class="text-xl font-bold text-primary">daku10</span>
-      <div class="grid grid-cols-3 gap-10">
+      <span class={styles["name"]}>daku10</span>
+      <div class={styles["accounts"]}>
         <Link
           href="https://zenn.dev/daku10"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon type="zenn" className="h-6 w-6" />
+          <Icon type="zenn" className={styles["account-icon"]} />
+          <span class="sr-only">Zenn</span>
         </Link>
         <Link
           href="https://github.com/daku10"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon type="github" className="h-6 w-6" />
+          <Icon type="github" className={styles["account-icon"]} />
+          <span class="sr-only">GitHub</span>
         </Link>
         <Link href="https://twitter.com/daku10_dev">
-          <Icon type="x" className="h-6 w-6" />
+          <Icon type="x" className={styles["account-icon"]} />
+          <span class="sr-only">X</span>
         </Link>
       </div>
       <div>
-        <p class="text-text">
+        <p class={styles["bio"]}>
           &ldquo;だくてん&rdquo;と読みます。
           <br />
           アバターは実家の犬です。
@@ -46,15 +52,15 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       </div>
     </div>
     <div>
-      <div>
-        <h2 class="text-xl text-primary">本サイトについて</h2>
-        <p class="mt-6 text-text">
+      <div class={styles["section"]}>
+        <h2 class={styles["heading"]}>本サイトについて</h2>
+        <p class={styles["section-body"]}>
           本サイトでは、Web開発に関する記事を発信していきます。
           <br />
           記事の内容に誤りがあった場合は、
           <Link
             href="https://github.com/daku10/blog.daku10.dev/issues"
-            className="text-link underline"
+            className={styles["link"]}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -63,7 +69,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           や
           <Link
             href="https://twitter.com/daku10_dev"
-            className="text-link underline"
+            className={styles["link"]}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -72,16 +78,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           で教えていただけると嬉しいです。
         </p>
       </div>
-      <div>
-        <h2 class="mt-8 text-xl text-primary">サイトのライセンスポリシー</h2>
-        <div class="mt-6 grid gap-4 text-text">
+      <div class={styles["section"]}>
+        <h2 class={styles["heading"]}>サイトのライセンスポリシー</h2>
+        <div class={styles["licenses"]}>
           <section>
-            <h3 class="text-lg">コードとスニペットのライセンス</h3>
-            <p class="mt-2">
+            <h3 class={styles["license-title"]}>
+              コードとスニペットのライセンス
+            </h3>
+            <p class={styles["license-body"]}>
               本サイトに掲載されているプログラミング関連のコードやスニペットについては、
               <Link
                 href="https://creativecommons.org/publicdomain/zero/1.0/legalcode.ja"
-                className="text-link underline"
+                className={styles["link"]}
               >
                 CC0-1.0ライセンス
               </Link>
@@ -89,14 +97,16 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             </p>
           </section>
           <section>
-            <h3 class="text-lg">コードとスニペット以外のライセンス</h3>
-            <p class="mt-2">
+            <h3 class={styles["license-title"]}>
+              コードとスニペット以外のライセンス
+            </h3>
+            <p class={styles["license-body"]}>
               本サイトに掲載されるコードやスニペット以外のコンテンツに関しては、原則として著作権は著作者に帰属します。
             </p>
           </section>
           <section>
-            <h3 class="text-lg">例外</h3>
-            <p class="mt-2">
+            <h3 class={styles["license-title"]}>例外</h3>
+            <p class={styles["license-body"]}>
               別のライセンスが明記されている場合、または引用されたものである場合は、それぞれのライセンス条件が適用されます。
             </p>
           </section>

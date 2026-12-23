@@ -1,0 +1,15 @@
+.link {
+  color: var(--secondary);
+}
+
+.primary {
+  color: var(--primary);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--primary);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+}

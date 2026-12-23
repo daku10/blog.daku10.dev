@@ -1,0 +1,24 @@
+.list {
+  display: flex;
+}
+
+.link {
+  padding-inline: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--secondary);
+}
+
+.link[aria-current] {
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-underline-offset: 8px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--primary);
+    text-decoration-line: underline;
+    text-underline-offset: 8px;
+  }
+}

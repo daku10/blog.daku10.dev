@@ -1,40 +1,20 @@
-@import "tailwindcss";
-@import "./syntax-highlighting.css" layer(utilities);
-
-@config "../../../tailwind.config.ts";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+ * Global styles: the reset, the design tokens and the article body.
+ * Component styles live in CSS Modules next to each component. They are not
+ * in a layer, so they always take precedence over everything here.
+ */
+@layer reset, base, article;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
-
-@theme {
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-background: var(--background);
-  --color-invert-background: var(--invert-background);
-  --color-heading: var(--heading);
-  --color-link: var(--link);
-  --color-text: var(--text);
-}
+@import "./reset.css";
+@import "./article.css";
+@import "./syntax-highlighting.css";
 
 @layer base {
   :root {
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+
     --primary: rgb(0 0 0);
     --secondary: rgb(83 86 97);
     --background: rgb(255 255 255);
@@ -43,6 +23,15 @@
     --code-background: rgb(237 237 242);
     --link: rgb(9 105 218);
     --text: rgb(55 65 81);
+    /* The same in both themes. */
+    --border: oklch(92.8% 0.006 264.531);
+
+    /* Article body */
+    --prose-muted: oklch(55.1% 0.027 264.364);
+    --prose-bullet: oklch(87.2% 0.01 258.338);
+    --prose-rule: oklch(92.8% 0.006 264.531);
+    --prose-pre-text: oklch(92.8% 0.006 264.531);
+    --prose-pre-background: oklch(27.8% 0.033 256.848);
   }
 
   .dark {
@@ -54,96 +43,39 @@
     --code-background: rgb(82 82 91);
     --link: rgb(33 129 247);
     --text: rgb(209 213 219);
+
+    --prose-muted: oklch(70.7% 0.022 261.325);
+    --prose-bullet: oklch(44.6% 0.03 256.802);
+    --prose-rule: oklch(37.3% 0.034 259.733);
+    --prose-pre-text: oklch(87.2% 0.01 258.338);
+    --prose-pre-background: rgb(0 0 0 / 50%);
   }
-}
 
-html {
-  scrollbar-gutter: stable;
-}
+  html {
+    scrollbar-gutter: stable;
+  }
 
-body {
-  font-family:
-    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "游ゴシック体", "YuGothic",
-    "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic",
-    sans-serif;
-}
+  body {
+    font-family:
+      "Hiragino Kaku Gothic ProN", "Hiragino Sans", "游ゴシック体", "YuGothic",
+      "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic",
+      sans-serif;
+    color: var(--text);
+    background-color: var(--background);
+    transition:
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-.font-brand {
-  font-family: var(--font-brand);
-}
-
-.prose :where(a, :not(pre) > code) {
-  overflow-wrap: anywhere;
-}
-
-.prose details {
-  border: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
-.prose summary {
-  color: var(--color-heading);
-  cursor: pointer;
-  font-weight: 700;
-  list-style-position: outside;
-}
-
-.prose details[open] summary {
-  margin-bottom: 0.75rem;
-}
-
-.prose details > :last-child {
-  margin-bottom: 0;
-}
-
-.prose :where(h2, h3, h4, h5, h6) > a[aria-hidden="true"][href^="#"] {
-  position: relative;
-  height: 1em;
-  color: var(--color-secondary);
-  opacity: 0;
-  text-decoration: none;
-  transition:
-    color 120ms ease,
-    opacity 120ms ease;
-}
-
-.prose :where(h2, h3, h4, h5, h6):hover > a[aria-hidden="true"][href^="#"],
-.prose
-  :where(h2, h3, h4, h5, h6):focus-within
-  > a[aria-hidden="true"][href^="#"] {
-  opacity: 1;
-}
-
-.prose :where(h2, h3, h4, h5, h6) > a[aria-hidden="true"][href^="#"]:hover,
-.prose
-  :where(h2, h3, h4, h5, h6)
-  > a[aria-hidden="true"][href^="#"]:focus-visible {
-  color: var(--color-primary);
-}
-
-.prose
-  :where(h2, h3, h4, h5, h6)
-  > a[aria-hidden="true"][href^="#"]
-  .icon-link {
-  position: absolute;
-  top: 50%;
-  left: 0.2em;
-  transform: translateY(-50%);
-}
-
-.prose
-  :where(h2, h3, h4, h5, h6)
-  > a[aria-hidden="true"][href^="#"]
-  .icon-link::before {
-  background-color: currentColor;
-  content: "";
-  display: block;
-  width: 0.9em;
-  height: 0.9em;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='icon icon-tabler icons-tabler-outline icon-tabler-link'%3E%3Cpath stroke='none' d='M0 0h24v24H0z' fill='none' /%3E%3Cpath d='M9 15l6 -6' /%3E%3Cpath d='M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464' /%3E%3Cpath d='M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463' /%3E%3C/svg%3E");
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
 }

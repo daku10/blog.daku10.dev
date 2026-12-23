@@ -1,0 +1,9 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  max-width: 80rem;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}

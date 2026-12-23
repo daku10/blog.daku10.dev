@@ -1,22 +1,46 @@
 /* for rehype-pretty-code
- * color is fit for `dark-one` theme
+ * color is fit for `dark-plus` theme
  */
-figure[data-rehype-pretty-code-figure] {
-  @apply mx-auto max-w-[calc(100vw*0.9)];
-}
+@layer article {
+  figure[data-rehype-pretty-code-figure] {
+    max-width: 90vw;
+    margin-inline: auto;
+  }
 
-figcaption[data-rehype-pretty-code-title] {
-  @apply rounded-t-lg bg-stone-800 py-2 pl-4 text-slate-300;
-}
+  figcaption[data-rehype-pretty-code-title] {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    background-color: oklch(26.8% 0.007 34.298);
+    padding-block: 0.5rem;
+    padding-left: 1rem;
+    color: oklch(86.9% 0.022 252.894);
+  }
 
-figure[data-rehype-pretty-code-figure] > pre {
-  @apply rounded-t-none rounded-b-lg px-0;
-}
+  figure[data-rehype-pretty-code-figure] > pre {
+    border-radius: 0.5rem;
+    padding-inline: 0;
+  }
 
-figure[data-rehype-pretty-code-figure] span[data-line] {
-  @apply pl-4;
-}
+  /* A block with a title sits right under it. */
+  figure[data-rehype-pretty-code-figure]
+    > figcaption[data-rehype-pretty-code-title]
+    + pre {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
 
-figure[data-rehype-pretty-code-figure] span[data-line][data-highlighted-line] {
-  @apply border-l-4 border-slate-500 bg-[#3d3d3d];
+  figure[data-rehype-pretty-code-figure] span[data-line] {
+    padding-left: 1rem;
+  }
+
+  /*
+   * An inset shadow, not a border, so that the line keeps its indent.
+   * The background stays close to the block's (#1e1e1e), so that the theme's
+   * text colors, comments included, keep a contrast ratio of 4.5:1 or more.
+   */
+  figure[data-rehype-pretty-code-figure]
+    span[data-line][data-highlighted-line] {
+    background-color: #262626;
+    box-shadow: inset 4px 0 0 oklch(55.4% 0.046 257.417);
+  }
 }
