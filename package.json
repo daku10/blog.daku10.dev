@@ -24,7 +24,7 @@
     "@astrojs/markdown-remark": "7.4.0",
     "@astrojs/preact": "6.1.7",
     "@preact/signals": "2.12.0",
-    "@tabler/icons-preact": "3.58.0",
+    "@tabler/icons-preact": "3.60.0",
     "astro": "7.5.2",
     "clsx": "2.1.1",
     "preact": "11.3.0",
@@ -35,7 +35,7 @@
     "rehype-slug": "6.0.0",
     "remark-gfm": "4.0.1",
     "rss": "1.2.2",
-    "satori": "0.64.3",
+    "satori": "0.67.1",
     "sharp": "0.35.6",
     "shiki": "4.6.1",
     "simple-icons": "16.41.0",
@@ -47,7 +47,7 @@
     "@types/hast": "3.0.5",
     "@types/node": "26.6.12",
     "@types/rss": "0.0.32",
-    "budoux": "0.10.5",
+    "budoux": "0.11.0",
     "concurrently": "10.1.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
@@ -58,7 +58,7 @@
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
     "textlint-rule-spellcheck-tech-word": "5.0.0",
     "typescript": "7.1.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
